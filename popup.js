@@ -2639,6 +2639,18 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('❌ Download button not found in DOM!');
     }
     
+    // Add event listener for SVG download button
+    const downloadSvgBtn = document.getElementById('download-svg-btn');
+    if (downloadSvgBtn) {
+        console.log('✅ SVG Download button found, adding event listener');
+        downloadSvgBtn.addEventListener('click', function() {
+            console.log('📄 SVG Download button clicked!');
+            downloadDiagramAsSVG();
+        });
+    } else {
+        console.error('❌ SVG Download button not found in DOM!');
+    }
+    
     // Add event listener for setup button
     const setupBtn = document.getElementById('setup-btn');
     if (setupBtn) {
@@ -3055,6 +3067,104 @@ function downloadDiagramAsImage() {
     } catch (error) {
         console.error('❌ Error during diagram download:', error);
         alert(`Error downloading diagram: ${error.message}`);
+    }
+}
+
+// Function to download diagram as SVG file
+function downloadDiagramAsSVG() {
+    try {
+        console.log('📄 Starting diagram download as SVG...');
+        
+        const svg = document.getElementById('sankey-svg');
+        if (!svg) {
+            console.error('❌ SVG element not found');
+            alert('Error: Diagram not found. Please generate a diagram first.');
+            return;
+        }
+        
+        // Get SVG dimensions
+        const svgRect = svg.getBoundingClientRect();
+        const svgWidth = parseInt(svg.getAttribute('width')) || svgRect.width;
+        const svgHeight = parseInt(svg.getAttribute('height')) || svgRect.height;
+        
+        console.log(`📐 SVG dimensions: ${svgWidth}x${svgHeight}`);
+        
+        // Create a new SVG with embedded styles for export
+        const clonedSvg = svg.cloneNode(true);
+        
+        // Add styles directly to the SVG for standalone export
+        const styleElement = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+        styleElement.textContent = `
+            .sankey-title {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-weight: 700;
+                fill: #1a1a1a;
+            }
+            .sankey-node text {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-weight: 600;
+                fill: #333;
+            }
+            .sankey-link {
+                fill-opacity: 0.6;
+            }
+            .sankey-link:hover {
+                fill-opacity: 0.8;
+            }
+        `;
+        clonedSvg.insertBefore(styleElement, clonedSvg.firstChild);
+        
+        // Set proper SVG attributes for export
+        clonedSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        clonedSvg.setAttribute('width', svgWidth);
+        clonedSvg.setAttribute('height', svgHeight);
+        clonedSvg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+        
+        // Convert SVG to string
+        const svgData = new XMLSerializer().serializeToString(clonedSvg);
+        
+        // Generate filename with timestamp and diagram info
+        const now = new Date();
+        const timestamp = now.toISOString().slice(0, 19).replace(/[T:]/g, '-');
+        
+        // Get diagram title for filename (remove special characters)
+        const diagramTitle = document.querySelector('.sankey-title')?.textContent || 'sankey-diagram';
+        const cleanTitle = diagramTitle.replace(/[^a-zA-Z0-9\s-]/g, '').replace(/\s+/g, '-').toLowerCase();
+        
+        const filename = `${cleanTitle}-${timestamp}.svg`;
+        
+        // Create blob from SVG data
+        const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+        
+        // Create download link
+        const downloadLink = document.createElement('a');
+        downloadLink.href = URL.createObjectURL(blob);
+        downloadLink.download = filename;
+        
+        // Trigger download
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        
+        // Clean up
+        URL.revokeObjectURL(downloadLink.href);
+        
+        console.log(`✅ SVG diagram downloaded successfully as: ${filename}`);
+        
+        // Brief visual feedback
+        const downloadSvgBtn = document.getElementById('download-svg-btn');
+        const originalText = downloadSvgBtn.textContent;
+        downloadSvgBtn.textContent = '✅ Downloaded!';
+        downloadSvgBtn.style.backgroundColor = '#34a853';
+        
+        setTimeout(() => {
+            downloadSvgBtn.textContent = originalText;
+            downloadSvgBtn.style.backgroundColor = '';
+        }, 2000);
+        
+    } catch (error) {
+        console.error('❌ Error during SVG download:', error);
+        alert(`Error downloading SVG: ${error.message}`);
     }
 }
 

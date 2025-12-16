@@ -14,7 +14,7 @@ SankeyStone is a lightweight Chrome extension that visualizes data flow using in
 - 📊 **Interactive Sankey Diagrams**: Generate beautiful flow visualizations with hover effects
 - 🤖 **AI-Powered Analysis**: Use Claude AI to automatically analyze web pages and generate meaningful Sankey diagrams
 - 🎨 **15 Color Themes**: Choose from a variety of beautiful color schemes including Ocean Depths, Neon Nights, and Cosmic Aurora
-- 💾 **Export Functionality**: Download diagrams as PNG images for presentations and reports
+- 💾 **Export Functionality**: Download diagrams as PNG images or scalable SVG files for presentations and reports
 - 🔧 **LLM Configuration**: Secure local storage of API keys with built-in testing functionality
 - 🐛 **Debug Tools**: Built-in LLM debug console for troubleshooting API calls
 - 🔄 **Dynamic Data**: Extract data from web pages or use built-in sample data
@@ -57,7 +57,7 @@ SankeyStone is a lightweight Chrome extension that visualizes data flow using in
 1. **Click the Extension Icon**: Open the SankeyStone popup
 2. **View Sample Data**: See a traffic flow diagram with random data
 3. **Choose Color Themes**: Select from 15 beautiful color schemes
-4. **Download Diagrams**: Export as PNG images using the download button
+4. **Download Diagrams**: Export as PNG images or SVG files using the download buttons
 5. **Hover for Details**: Hover over links and nodes to see values
 
 ### 🤖 AI-Powered Analysis Setup
@@ -229,7 +229,7 @@ Contributions are welcome! Here's how you can help:
 - 🤖 **LLM Enhancements**: Add support for OpenAI, Google AI, or other LLM providers
 - 📊 **Data Templates**: Create more sample data templates for different industries
 - 🎨 **Visual Improvements**: Design new color themes or improve existing ones
-- 📥 **Export Formats**: Add SVG, JSON, or PDF export capabilities
+- 📥 **Export Formats**: Add JSON or PDF export capabilities
 - 🔍 **Search & Filter**: Add data filtering and search capabilities within diagrams
 - ⚡ **Performance**: Optimize rendering for very large datasets (1000+ nodes)
 - 📱 **Responsive Design**: Improve mobile and small screen compatibility
@@ -264,13 +264,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [x] **AI Integration**: Claude API integration with full page analysis
 - [x] **Color Themes**: 15 beautiful predefined color schemes
 - [x] **PNG Export**: Download diagrams as high-quality PNG images
+- [x] **SVG Export**: Download diagrams as scalable vector graphics
 - [x] **Debug Tools**: Comprehensive LLM debugging console
 - [x] **Secure Setup**: Local API key storage with testing functionality
 
 ### 🚀 Coming Next
 - [ ] **Chrome Web Store**: Publish extension for easy installation
 - [ ] **Multi-LLM Support**: Add OpenAI, Google AI, and other providers
-- [ ] **SVG Export**: Vector graphics export for scalable diagrams
 - [ ] **Enhanced Analytics**: Page analysis insights and confidence scoring
 - [ ] **Custom Themes**: User-defined color palette creation
 - [ ] **Animation Engine**: Smooth transitions and interactive effects

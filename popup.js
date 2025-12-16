@@ -3035,8 +3035,7 @@ function downloadDiagramAsImage() {
                 downloadLink.click();
                 document.body.removeChild(downloadLink);
                 
-                // Clean up
-                URL.revokeObjectURL(downloadLink.href);
+                // Note: URL cleanup handled by browser garbage collection
                 
                 console.log(`✅ Diagram downloaded successfully as: ${filename}`);
                 
@@ -3063,6 +3062,7 @@ function downloadDiagramAsImage() {
         const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(svgBlob);
         img.src = url;
+        // Note: Blob URL will be automatically cleaned up when page unloads
         
     } catch (error) {
         console.error('❌ Error during diagram download:', error);
@@ -3156,6 +3156,13 @@ function downloadDiagramAsSVG() {
         const originalText = downloadSvgBtn.textContent;
         downloadSvgBtn.textContent = '✅ Downloaded!';
         downloadSvgBtn.style.backgroundColor = '#34a853';
+        
+        // Add success animation handler
+        const successHandler = () => {
+            downloadSvgBtn.textContent = originalText;
+            downloadSvgBtn.style.backgroundColor = '';
+        };
+        downloadSvgBtn.addEventListener('animationend', successHandler);
         
         setTimeout(() => {
             downloadSvgBtn.textContent = originalText;
